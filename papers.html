@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily papers | Danielle Dickinson</title>
+  <link rel="shortcut icon" href="./assets/graphics/Untitled_Artwork(5).png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/papers.css">
+</head>
+<body>
+  <div class="papers">
+    <a class="back" href="./index.html">Back to my site</a>
+    <h1 class="h2 article-title">Daily papers</h1>
+    <p id="status">Loading today’s papers…</p>
+    <ol id="list"></ol>
+  </div>
+  <script>
+    const status = document.getElementById('status');
+    const add = (parent, tag, text, cls) => {
+      const el = parent.appendChild(document.createElement(tag));
+      el.textContent = text || '';
+      if (cls) el.className = cls;
+      return el;
+    };
+    fetch('papers.json', { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(data => {
+        status.textContent = data.picks.length ? 'Picked on ' + data.date : 'No new picks today.';
+        data.picks.forEach((p, i) => {
+          const li = add(document.getElementById('list'), 'li');
+          add(li, 'p', i ? 'Backup ' + i : 'Main pick', 'rank');
+          const a = add(add(li, 'h2'), 'a', p.title);
+          if (/^https?:/.test(p.url)) a.href = p.url;
+          const who = p.authors || [];
+          add(li, 'p', who.slice(0, 4).join('; ') + (who.length > 4 ? ' et al.' : ''), 'authors');
+          if (p.abstract) {
+            const d = add(li, 'details');
+            add(d, 'summary', 'Abstract');
+            add(d, 'p', p.abstract);
+          }
+        });
+      })
+      .catch(() => { status.textContent = 'No picks to show yet. Run export.py and upload papers.json.'; });
+  </script>
+</body>
+</html>
