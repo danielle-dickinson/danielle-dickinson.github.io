@@ -1,0 +1,36 @@
+/* Load after style.css, which supplies the colors, font and background. */
+.papers {
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 24px;
+  background: var(--eerie-black-2);
+  border: 1px solid var(--jet);
+  border-radius: 20px;
+  box-shadow: var(--shadow-1);
+  color: var(--light-gray);
+  font-size: var(--fs-5);
+  line-height: 1.6;
+}
+.papers h1 { color: var(--white-2); }
+.back { color: var(--accent-secondary); margin-bottom: 20px; }
+#status { color: var(--light-gray-70); margin-bottom: 20px; }
+
+#list li {
+  background: var(--bg-gradient-jet);
+  border: 1px solid var(--jet);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+#list li:first-child { border-color: var(--accent-primary); }
+.rank { color: var(--accent-secondary); font-size: var(--fs-6); }
+#list h2 { font-size: var(--fs-2); font-weight: var(--fw-500); margin: 4px 0 8px; }
+#list h2 a { color: var(--white-2); }
+#list h2 a:hover { color: var(--accent-primary); }
+.authors { color: var(--light-gray-70); font-size: var(--fs-6); }
+summary { color: var(--accent-primary); cursor: pointer; margin-top: 10px; }
+
+@media (max-width: 800px) {
+  .papers { margin: 12px; padding: 18px; }
+}
