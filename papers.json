@@ -1,0 +1,35 @@
+{
+ "date": "TEST DATA",
+ "picks": [
+  {
+   "title": "[Test] A placeholder title about circumstellar interaction in a Type IIn supernova, long enough to wrap onto several lines",
+   "authors": [
+    "Example Author A",
+    "Example Author B",
+    "Example Author C",
+    "Example Author D",
+    "Example Author E",
+    "Example Author F"
+   ],
+   "abstract": "Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. Placeholder abstract to check spacing and line length. ",
+   "url": "https://arxiv.org"
+  },
+  {
+   "title": "[Test] A medium-length placeholder about dust in a supernova remnant",
+   "authors": [
+    "Example Author A",
+    "Example Author B"
+   ],
+   "abstract": "Short placeholder abstract.",
+   "url": "https://arxiv.org"
+  },
+  {
+   "title": "[Test] A short placeholder",
+   "authors": [
+    "Example Author A"
+   ],
+   "abstract": "",
+   "url": "https://arxiv.org"
+  }
+ ]
+}
